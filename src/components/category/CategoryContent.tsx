@@ -1,9 +1,9 @@
 import React from 'react'
-import Section from '../ui/Section';
-import Title from '../ui/Title';
+import Section from '@/src/components/ui/Section';
+import Title from '@/src/components/ui/Title';
 import { notFound } from 'next/navigation';
 import { getCategoryBySlug, getPostsByCategory } from '@/src/lib/wp-api';
-import HeroGrid from '../ui/HeroGrid';
+import HeroGrid from '@/src/components/posts/HeroGrid';
 
 interface Props {
   params: Promise<{ category: string }>

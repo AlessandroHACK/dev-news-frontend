@@ -1,5 +1,5 @@
 import { getFeaturedPosts } from "@/src/lib/wp-api"
-import HeroGrid from "./HeroGrid"
+import HeroGrid from "@/src/components/posts/HeroGrid"
 
 export default async function HomeHero() {
   const posts = await getFeaturedPosts();

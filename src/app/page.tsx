@@ -1,21 +1,32 @@
-import HomeHero from "../components/ui/HomeHero";
-import Section from "../components/ui/Section";
-import SubTitle from "../components/ui/SubTitle";
-import Title from "../components/ui/Title";
+import Link from "next/link";
+import DevelopmentSection from "@/src/components/home/DevelopmentSection";
+import HomeHero from "@/src/components/home/HomeHero";
+import Section from "@/src/components/ui/Section";
+import SubTitle from "@/src/components/ui/SubTitle";
+import Title from "@/src/components/ui/Title";
+import SectionHeader from "@/src/components/ui/SectionHeader";
+import IaSection from "@/src/components/home/IaSection";
 
 // Portada 100% estática: HomeHero usa datos con 'use cache', no necesita <Suspense>.
 export default function Home() {
   return (
     <div className="w-full flex flex-col gap-12">
-  <Section id="hero" innerClassName="flex flex-col gap-4">
-    <Title>Noticias de hoy</Title>
-    <HomeHero />
-  </Section>
+      <Section id="hero" innerClassName="flex flex-col gap-4">
+        <Title className="">Noticias de hoy</Title>
+        <HomeHero />
+      </Section>
 
-  {/* Ejemplo con fondo de borde a borde */}
-  <Section id="desarrollo" className="bg-ink-900 py-12">
-    <SubTitle className="text-white">Desarrollo</SubTitle>
-  </Section>
-</div>
+
+      <Section id="desarrollo" className="bg-ink-900 py-12">
+        <SectionHeader subtitle="Desarrollo" path="desarrollo" />
+
+        <DevelopmentSection />
+      </Section>
+
+      <Section id="ia">
+        <SectionHeader subtitle="ia" path="ia" className="text-breaking-600 hover:text-breaking-700" />
+        <IaSection />
+      </Section>
+    </div>
   );
 }

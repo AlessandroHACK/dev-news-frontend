@@ -1,5 +1,5 @@
-import Section from "../ui/Section"
-import HeroGridSkeleton from "../ui/HeroGridSkeleton"
+import Section from "@/src/components/ui/Section"
+import HeroGridSkeleton from "@/src/components/posts/HeroGridSkeleton"
 
 // Misma estructura que CategoryContent (título + grilla) para evitar saltos de layout.
 export default function CategorySkeleton() {

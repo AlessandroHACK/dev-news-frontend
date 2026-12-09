@@ -25,10 +25,14 @@ src/
 │       └── [postSlug]/
 │           └── page.tsx            # Nota: generateStaticParams + generateMetadata + <Suspense>
 ├── components/
+│   ├── layout/                     # Header, MainNav (cliente, usePathname), NavLink, MobileMenu
+│   ├── home/                       # HomeHero (destacados) + secciones por categoría de la portada
 │   ├── category/                   # CategoryContent (async, lee params) + CategorySkeleton
-│   ├── posts/                      # PostDetail (async, lee params) + PostDetailSkeleton + PostContent (HTML de WP)
+│   ├── posts/                      # PostCard, HeroGrid(+Skeleton), PostDetail(+Skeleton), PostContent (HTML de WP)
 │   ├── favorites/                  # FavoritesHydration (cliente: carga localStorage)
-│   └── ui/                         # Header, MainNav (cliente), NavLink, MobileMenu, HeroGrid, HomeHero, skeletons, Title...
+│   └── ui/                         # Genéricos sin datos ni dominio: Section, SectionHeader, Title, SubTitle
+│   # Regla: ui/ = genérico; lo que conoce Post/Category o pide datos va a su dominio.
+│   # Si lo usan varios dominios, va al dominio del dato que pinta (ej. HeroGrid → posts/).
 ├── lib/
 │   ├── wp-api.ts                   # Única capa de acceso a WordPress ('server-only', 'use cache')
 │   ├── navigation.ts               # NAV_ITEMS (categorías del menú)

@@ -57,6 +57,7 @@ function HeroCard({ post, isMain, className }: HeroCardProps) {
           sizes={isMain ? "(min-width: 768px) 50vw, 100vw" : "(min-width: 768px) 25vw, 100vw"}
           className="object-cover"
           preload={isMain}
+          fetchPriority={isMain ? "high" : "auto"}
         />
       )}
 
