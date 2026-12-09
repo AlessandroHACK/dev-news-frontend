@@ -45,14 +45,6 @@ src/
 Rutas: `/` · `/[category]` (ej. `/ia`) · `/[category]/[postSlug]` (ej. `/ia/mi-nota`).
 El post solo se muestra si pertenece a la categoría de la URL (si no, `notFound()`).
 
-## Datos de WordPress
-
-- Todo fetch a WP vive en `src/lib/wp-api.ts`; los componentes nunca llaman a `fetch` directo.
-- Cada respuesta se valida con zod (`PostsSchema.parse`, etc.).
-- Campos extra que agrega el plugin `dev-news-core`: `featured_image` (alt + sizes), `category` (id, name, slug) y el filtro `?category_slug=`.
-- Campos ACF: `acf.subtitle`, `acf.external_author`.
-- Destacados = posts fijados en WP (`?sticky=true`).
-
 ## Estrategia de caché y streaming (Cache Components)
 
 Regla general: **los datos se cachean con `'use cache'` y las páginas son estáticas. `<Suspense>` solo envuelve lo que depende de la URL (`params`, `usePathname`), nunca los datos cacheados.**
