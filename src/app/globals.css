@@ -1,0 +1,161 @@
+@import "tailwindcss";
+@plugin "@tailwindcss/typography";
+
+/* ==========================================================================
+   Paleta de colores — Dev News
+   - breaking: rojo de acento (titulares, alertas, "última hora", CTAs)
+   - ink:      grises neutros (texto, fondos, bordes, superficies)
+   ========================================================================== */
+@theme {
+  --color-breaking-50: #fff0f0;
+  --color-breaking-100: #ffdddd;
+  --color-breaking-200: #ffc0c0;
+  --color-breaking-300: #ff9494;
+  --color-breaking-400: #ff5757;
+  --color-breaking-500: #ff2323;
+  --color-breaking-600: #ff0000;
+  --color-breaking-700: #d70000;
+  --color-breaking-800: #b10303;
+  --color-breaking-900: #920a0a;
+  --color-breaking-950: #500000;
+
+  --color-ink-50: #faf9f9;
+  --color-ink-100: #f5f4f4;
+  --color-ink-200: #e6e5e5;
+  --color-ink-300: #d5d2d3;
+  --color-ink-400: #8f8789;
+  --color-ink-500: #766e70;
+  --color-ink-600: #555050;
+  --color-ink-700: #433d3e;
+  --color-ink-800: #282526;
+  --color-ink-900: #1b1819;
+  --color-ink-950: #0b0a0a;
+}
+
+:root {
+  --background: #e6e6e6;
+  --foreground: var(--color-ink-900);
+}
+
+@theme inline {
+  --color-background: #e6e6e6;
+  --color-foreground: var(--foreground);
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --background: #e6e6e6;
+    --foreground: var(--color-ink-100);
+  }
+}
+
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: Arial, Helvetica, sans-serif;
+}
+
+
+/* ==========================================================================
+   Animaciones del menú móvil (MobileMenu)
+   Radix pone data-state="open" | "closed" en Overlay y Content
+   ========================================================================== */
+
+/* Fondo oscuro: aparece/desaparece con opacidad */
+.modal-overlay[data-state="open"] {
+  animation: overlayIn 300ms ease-out;
+}
+
+.modal-overlay[data-state="closed"] {
+  animation: overlayOut 200ms ease-in;
+}
+
+/* Panel: entra y sale deslizándose desde la izquierda */
+.modal-content[data-state="open"] {
+  animation: contentIn 300ms ease-out;
+}
+
+.modal-content[data-state="closed"] {
+  animation: contentOut 200ms ease-in;
+}
+
+@keyframes overlayIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes overlayOut {
+  from { opacity: 1; }
+  to { opacity: 0; }
+}
+
+@keyframes contentIn {
+  from { transform: translateX(-100%); }
+  to { transform: translateX(0); }
+}
+
+@keyframes contentOut {
+  from { transform: translateX(0); }
+  to { transform: translateX(-100%); }
+}
+
+/* Sin animación si el usuario pidió reducir movimiento */
+@media (prefers-reduced-motion: reduce) {
+  .modal-overlay,
+  .modal-content {
+    animation: none !important;
+  }
+}
+
+/* Contenedor centrado del contenido */
+@utility container-page {
+  @apply w-full max-w-11/12 md:max-w-6xl mx-auto;
+}
+
+/*coneniod html custom*/
+@utility prose-devnews {
+  --tw-prose-headings: var(--color-breaking-600);
+  --tw-prose-links: var(--color-breaking-600);
+
+}
+
+/* Alineación de imágenes del editor clásico de WordPress.
+   WP solo agrega la clase (aligncenter, alignleft...); los estilos los ponemos aquí. */
+
+/* Centrada */
+.prose-devnews .aligncenter {
+  @apply mx-auto block;
+}
+
+/* Izquierda: en móvil centrada, desde md flota con el texto a la derecha */
+.prose-devnews .alignleft {
+  @apply mx-auto block md:float-left md:mr-6 md:mt-1;
+}
+
+/* Derecha: en móvil centrada, desde md flota con el texto a la izquierda */
+.prose-devnews .alignright {
+  @apply mx-auto block md:float-right md:ml-6 md:mt-1;
+}
+
+/* Sin alineación: se queda en su lugar */
+.prose-devnews .alignnone {
+  @apply block;
+}
+
+/* Imagen con pie de foto: no se sale del contenedor en móvil */
+.prose-devnews .wp-caption {
+  @apply max-w-full;
+}
+
+/* Quita el margen extra que prose pone a la imagen dentro del pie de foto */
+.prose-devnews .wp-caption img {
+  @apply mb-2;
+}
+
+/* Texto del pie de foto */
+.prose-devnews .wp-caption-text {
+  @apply mt-0 text-center text-sm text-ink-500;
+}

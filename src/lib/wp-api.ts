@@ -1,0 +1,110 @@
+import 'server-only'
+import { CategoriesSchema, PostSchema, PostsSchema } from '../schemas';
+import { cacheLife, cacheTag } from 'next/cache';
+
+
+const reqUrl = process.env.WP_API_URL
+//POSTS - FECH FUNCTIONS POSTS
+//get fetured posts
+export async function getFeaturedPosts(perPage = 6) {
+    'use cache'
+    cacheLife('minutes');
+    cacheTag('posts');
+
+    const url = `${reqUrl}/posts?sticky=true&per_page=${perPage}`
+    const res = await fetch(url);
+
+    if (!res.ok) {
+        throw new Error(`Error ${res.status} : ${res.statusText}`);
+    };
+    const json = await res.json();
+    const posts = PostsSchema.parse(json);
+    return posts;
+}
+
+// CATEGORIES
+// Busca una categoría por slug; null si no existe
+export async function getCategoryBySlug(slug: string) {
+    'use cache'
+    cacheLife('days');
+    cacheTag('categories', `category-${slug}`);
+
+    const url = `${reqUrl}/categories?slug=${encodeURIComponent(slug)}`
+    const res = await fetch(url);
+
+    if (!res.ok) {
+        throw new Error(`Error ${res.status} : ${res.statusText}`);
+    };
+    const json = await res.json();
+
+    // WP devuelve un arreglo, se toma la primera coincidencia
+    const categories = CategoriesSchema.parse(json);
+    return categories[0] ?? null;
+}
+
+// Todas las categorías (se usan para prerenderizar /[category] en build).
+export async function getCategories() {
+    'use cache'
+    cacheLife('days');
+    cacheTag('categories');
+
+    const res = await fetch(`${reqUrl}/categories?per_page=100`);
+    if (!res.ok) {
+        throw new Error(`Error ${res.status} : ${res.statusText}`);
+    }
+
+    return CategoriesSchema.parse(await res.json());
+}
+
+// Posts de una categoría (paginados).
+export async function getPostsByCategory(id: number, page = 1) {
+    'use cache'
+    cacheLife('minutes');
+    cacheTag('posts');
+
+    const url = `${reqUrl}/posts?categories=${id}&page=${page}&per_page=6`
+
+    const res = await fetch(url);
+    if (!res.ok) {
+        throw new Error(`Error ${res.status} : ${res.statusText}`);
+    };
+    const json = await res.json();
+    const posts = PostsSchema.parse(json);
+    return {
+        posts,
+        totalPages: Number(res.headers.get('X-WP-TotalPages')),
+    };
+}
+
+export async function getPostBySlug(categorySlug: string, slug: string) {
+    'use cache'
+    cacheLife('minutes');
+    cacheTag('posts', `post-${slug}`);
+    const url = `${reqUrl}/posts?slug=${encodeURIComponent(slug)}&category_slug=${encodeURIComponent(categorySlug)}`
+    
+    const res = await fetch(url);
+    if(!res.ok){
+        throw new Error(`Error ${res.status} : ${res.statusText}`);
+    }
+
+    const json = await res.json();
+
+    // Sin coincidencias WP devuelve [] (no existe o no es de esa categoría).
+    if (!Array.isArray(json) || json.length === 0) return null;
+
+    return PostSchema.parse(json[0]);
+}
+
+// Últimos posts publicados (se usan para prerenderizar en build).
+export async function getLatestPosts(perPage = 20) {
+    'use cache'
+    cacheLife('minutes');
+    cacheTag('posts');
+
+    const res = await fetch(`${reqUrl}/posts?per_page=${perPage}`);
+    if (!res.ok) {
+        throw new Error(`Error ${res.status} : ${res.statusText}`);
+    }
+
+    return PostsSchema.parse(await res.json());
+}
