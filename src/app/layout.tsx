@@ -3,6 +3,7 @@ import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
 import Header from "@/src/components/layout/Header";
 import FavoritesHydration from "@/src/components/favorites/FavoritesHydration";
+import Footer from "../components/layout/Footer";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -32,6 +33,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         <main className="w-full flex-1 mt-10">
           {children}
         </main>
+        <Footer/>
       </body>
     </html>
   );

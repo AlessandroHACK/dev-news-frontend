@@ -39,7 +39,7 @@ src/
 │   ├── html.ts                     # toPlainText (quita HTML y decodifica entidades)
 │   └── index.ts                    # dateFormat
 ├── schemas/index.ts                # Esquemas zod de la API de WP + tipos (Post, Category...)
-└── store/post-store.ts             # Favoritos (zustand + persist en localStorage)
+└── store/post-store.ts             # favorites (zustand + persist en localStorage)
 ```
 
 Rutas: `/` · `/[category]` (ej. `/ia`) · `/[category]/[postSlug]` (ej. `/ia/mi-nota`).
@@ -86,7 +86,7 @@ Las notas no listadas sirven el *App Shell* (header + skeleton) al instante y se
 4. **Rutas dinámicas** → `generateStaticParams` debe devolver al menos un elemento (con Cache Components, un arreglo vacío rompe el build).
 5. **Skeletons** → misma estructura y medidas que el contenido real (evita CLS).
 6. **`notFound()`** dentro de `<Suspense>` responde 200 con `<meta name="robots" content="noindex">`. Es lo esperado.
-7. **Estado del usuario** (favoritos) → componentes cliente pequeños (`"use client"`) que leen `useFavoritesPosts` y esperan a `hydrated` antes de pintar el estado.
+7. **Estado del usuario** (favorites) → componentes cliente pequeños (`"use client"`) que leen `useFavoritesPosts` y esperan a `hydrated` antes de pintar el estado.
 
 ### Ejemplos
 

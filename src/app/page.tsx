@@ -6,6 +6,8 @@ import SubTitle from "@/src/components/ui/SubTitle";
 import Title from "@/src/components/ui/Title";
 import SectionHeader from "@/src/components/ui/SectionHeader";
 import IaSection from "@/src/components/home/IaSection";
+import IndustrySection from "../components/home/IndustrySection";
+import ClaudeDevopsSection from "../components/home/ClaudeDevopsSection";
 
 // Portada 100% estática: HomeHero usa datos con 'use cache', no necesita <Suspense>.
 export default function Home() {
@@ -26,6 +28,16 @@ export default function Home() {
       <Section id="ia">
         <SectionHeader subtitle="ia" path="ia" className="text-breaking-600 hover:text-breaking-700" />
         <IaSection />
+      </Section>
+
+      <Section id="industria" className="bg-blue-950 py-12" >
+          <SectionHeader subtitle="industria" path="industria" />
+          <IndustrySection/>
+      </Section>
+
+      <Section id="dev-ops" className="">
+        <SectionHeader subtitle="cloud & devops" path="cloud-devops" className="text-breaking-600 hover:text-breaking-700" />
+        <ClaudeDevopsSection/>
       </Section>
     </div>
   );

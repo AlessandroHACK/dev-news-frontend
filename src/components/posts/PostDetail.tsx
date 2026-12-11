@@ -8,6 +8,7 @@ import Title from "@/src/components/ui/Title"
 import SubTitle from "@/src/components/ui/SubTitle"
 import { IoHeartOutline, IoPersonCircle } from "react-icons/io5"
 import { dateFormat } from "@/src/lib"
+import AddToFavorites from "../favorites/AddToFavorites"
 
 interface Props {
   params: Promise<{ category: string, postSlug: string }>
@@ -25,6 +26,9 @@ export default async function PostDetail({ params }: Props) {
   const image = post.featured_image
   const size = image?.sizes.large ?? image?.sizes.full
 
+
+
+  
   return (
     <article className="container-page flex flex-col gap-8 pb-16">
       {/* Encabezado */}
@@ -61,9 +65,7 @@ export default async function PostDetail({ params }: Props) {
             )}
             <time dateTime={post.date}>{dateFormat(post.date)}</time>
           </div>
-          <button className="">
-            <IoHeartOutline className="h-8 w-8 text-breaking-500" />
-          </button>
+           <AddToFavorites post={post}/>
         </div>
       </header>
 
