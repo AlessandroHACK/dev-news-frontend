@@ -4,4 +4,5 @@ export const NAV_ITEMS = [
   { title: "IA", path: "/ia" },
   { title: "Industria", path: "/industria" },
   { title: "DevOps", path: "/cloud-devops" },
+  { title: "Temas", path: "/temas" },
 ]

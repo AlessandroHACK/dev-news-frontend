@@ -1,5 +1,5 @@
 import Image from "next/image";
-import type { Post } from "@/src/schemas";
+import type { Post, Posts } from "@/src/schemas";
 import Link from "next/link";
 
 // Posición de cada post en la grilla (el primero es el principal).
@@ -12,8 +12,8 @@ export const SLOTS = [
   "md:col-start-3 md:row-start-4",
 ];
 
-type Props = {
-  posts: Post[];
+interface Props  {
+  posts: Posts;
 };
 
 export default function HeroGrid({ posts }: Props) {

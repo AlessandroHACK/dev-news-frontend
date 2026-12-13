@@ -24,7 +24,7 @@ export default function Header() {
                         <MainNav />
                     </Suspense>
                 </nav>
-                          <Link  href='/favorites' className="hidden md:block">
+                          <Link  href='/favoritos' className="hidden md:block">
                             <IoHeartOutline className="h-8 w-8 text-breaking-500" />
                           </Link>
             </div>

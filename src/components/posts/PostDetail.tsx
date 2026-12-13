@@ -6,7 +6,7 @@ import { toPlainText } from "@/src/lib/html"
 import PostContent from "./PostContent"
 import Title from "@/src/components/ui/Title"
 import SubTitle from "@/src/components/ui/SubTitle"
-import { IoHeartOutline, IoPersonCircle } from "react-icons/io5"
+import { IoPersonCircle } from "react-icons/io5"
 import { dateFormat } from "@/src/lib"
 import AddToFavorites from "../favorites/AddToFavorites"
 

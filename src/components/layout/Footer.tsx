@@ -14,8 +14,8 @@ export default function Footer() {
             </ul>
           </div>
         <div className="mt-6 border-t border-breaking-600 pt-6 text-center">
-          <p className="text-sm text-gray-400">
-            © 2026 Mi tienda. Todos los derechos reservados.
+          <p className="text-sm text-gray-400 mb-4">
+            © 2026  Todos los derechos reservados.
           </p>
         </div>
 

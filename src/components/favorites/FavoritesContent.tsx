@@ -2,7 +2,7 @@
 
 import Image from "next/image"
 import Link from "next/link"
-import { IoHeartOutline, IoTrashOutline } from "react-icons/io5"
+import { IoTrashOutline } from "react-icons/io5"
 import { useFavoritesPosts } from "@/src/store/post-store"
 import FavoritesSkeleton from "./FavoritesSkeleton"
 

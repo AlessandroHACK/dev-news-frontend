@@ -56,8 +56,21 @@ export const PostsSchema = z.array(PostSchema)
 // Lista de categorías (el endpoint devuelve un arreglo).
 export const CategoriesSchema = z.array(CategorySchema)
 
+//temas - tags
+export const TagSchema = z.object({
+    id: z.number(),
+    count: z.number(),
+    description: z.string(),
+    name: z.string(),
+    slug: z.string()
+});
+
+export const TagsSchema = z.array(TagSchema);
+
 // Tipos de TypeScript generados desde los esquemas.
 export type Post = z.infer<typeof PostSchema>;
 export type Posts = z.infer<typeof PostsSchema>;
 export type FeaturedImage = z.infer<typeof FeaturedImageSchema>;
 export type Category = z.infer<typeof CategorySchema>;
+export type Tag = z.infer<typeof TagSchema>;
+export type Tags = z.infer<typeof TagsSchema>;

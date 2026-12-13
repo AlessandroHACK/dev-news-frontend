@@ -1,5 +1,5 @@
 import 'server-only'
-import { CategoriesSchema, PostSchema, PostsSchema } from '../schemas';
+import { CategoriesSchema, PostSchema, PostsSchema, TagsSchema } from '../schemas';
 import { cacheLife, cacheTag } from 'next/cache';
 
 
@@ -11,8 +11,7 @@ export async function getFeaturedPosts(perPage = 6) {
     cacheLife('minutes');
     cacheTag('posts');
 
-    const url = `${reqUrl}/posts?sticky=true&per_page=${perPage}`
-    const res = await fetch(url);
+    const res = await fetch(`${reqUrl}/posts?sticky=true&per_page=${perPage}`);
 
     if (!res.ok) {
         throw new Error(`Error ${res.status} : ${res.statusText}`);
@@ -29,8 +28,7 @@ export async function getCategoryBySlug(slug: string) {
     cacheLife('days');
     cacheTag('categories', `category-${slug}`);
 
-    const url = `${reqUrl}/categories?slug=${encodeURIComponent(slug)}`
-    const res = await fetch(url);
+    const res = await fetch(`${reqUrl}/categories?slug=${encodeURIComponent(slug)}`);
 
     if (!res.ok) {
         throw new Error(`Error ${res.status} : ${res.statusText}`);
@@ -62,9 +60,7 @@ export async function getPostsByCategory(id: number, page = 1) {
     cacheLife('minutes');
     cacheTag('posts');
 
-    const url = `${reqUrl}/posts?categories=${id}&page=${page}&per_page=6`
-
-    const res = await fetch(url);
+    const res = await fetch(`${reqUrl}/posts?categories=${id}&page=${page}&per_page=6`);
     if (!res.ok) {
         throw new Error(`Error ${res.status} : ${res.statusText}`);
     };
@@ -81,9 +77,9 @@ export async function getPostBySlug(categorySlug: string, slug: string) {
     cacheLife('minutes');
     cacheTag('posts', `post-${slug}`);
     const url = `${reqUrl}/posts?slug=${encodeURIComponent(slug)}&category_slug=${encodeURIComponent(categorySlug)}`
-    
+
     const res = await fetch(url);
-    if(!res.ok){
+    if (!res.ok) {
         throw new Error(`Error ${res.status} : ${res.statusText}`);
     }
 
@@ -105,6 +101,54 @@ export async function getLatestPosts(perPage = 20) {
     if (!res.ok) {
         throw new Error(`Error ${res.status} : ${res.statusText}`);
     }
+    const json = await res.json();
+    return PostsSchema.parse(json);
+}
 
-    return PostsSchema.parse(await res.json());
+
+// Tags más usados primero; sin los que no tienen notas.
+export async function getTags(perPage = 30) {
+    'use cache'
+    cacheLife('days');
+    cacheTag('tags');
+
+    const res = await fetch(`${reqUrl}/tags?per_page=${perPage}&orderby=count&order=desc&hide_empty=true`);
+    if (!res.ok) {
+        throw new Error(`Error ${res.status} : ${res.statusText}`);
+    }
+
+    const json = await res.json();
+    const tags = TagsSchema.parse(json);
+    return tags;
+}
+
+export async function getTagBySlug(slug: string) {
+    'use cache'
+    cacheLife('days');
+    cacheTag('tags', `tag-${slug}`);
+
+    const res = await fetch(`${reqUrl}/tags?slug=${encodeURIComponent(slug)}`);
+    if (!res.ok) {
+        throw new Error(`Error ${res.status} : ${res.statusText}`);
+    }
+    const json = await res.json();
+    const tag = TagsSchema.parse(json);
+    return tag[0] ?? null;
+}
+
+export async function getPostsByTag(id: number, page = 1) {
+    'use cache'
+    cacheLife('minutes');
+    cacheTag('posts');
+    // Notas de un tag (paginadas, 10 por página).
+    const res = await fetch(`${reqUrl}/posts?tags=${id}&page=${page}`);
+    if (!res.ok) {
+        throw new Error(`Error ${res.status} : ${res.statusText}`);
+    };
+    const json = await res.json();
+    const posts = PostsSchema.parse(json);
+    return {
+        posts,
+        totalPages: Number(res.headers.get('X-WP-TotalPages')),
+    };
 }

@@ -45,7 +45,7 @@ export default function MobileMenu() {
 
                     <p className="mb-2 text-xs font-bold uppercase tracking-widest text-ink-500">Mis notas</p>
                     <Dialog.Close asChild>
-                        <Link href="/favorites" className="block rounded px-3 py-2 font-semibold text-ink-300 hover:bg-ink-800 hover:text-breaking-500">
+                        <Link href="/favoritos" className="block rounded px-3 py-2 font-semibold text-ink-300 hover:bg-ink-800 hover:text-breaking-500">
                             Notas favoritas
                         </Link>
                     </Dialog.Close>

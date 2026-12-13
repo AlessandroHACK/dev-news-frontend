@@ -19,17 +19,22 @@ src/
 │   ├── layout.tsx                  # Layout raíz: Header + FavoritesHydration + <main>
 │   ├── page.tsx                    # Portada (100% estática)
 │   ├── globals.css                 # Paleta (@theme), container-page, prose-devnews, alineación de imágenes WP
-│   └── [category]/
-│       ├── layout.tsx
-│       ├── page.tsx                # Listado por categoría: generateStaticParams + <Suspense>
-│       └── [postSlug]/
-│           └── page.tsx            # Nota: generateStaticParams + generateMetadata + <Suspense>
+│   ├── [category]/
+│   │   ├── layout.tsx
+│   │   ├── page.tsx                # Listado por categoría: generateStaticParams + <Suspense>
+│   │   └── [postSlug]/
+│   │       └── page.tsx            # Nota: generateStaticParams + generateMetadata + <Suspense>
+│   ├── temas/
+│   │   ├── page.tsx                # Temas populares (estática, sin Suspense)
+│   │   └── [tagSlug]/page.tsx      # Notas de un tag: generateMetadata + <Suspense>
+│   └── favoritos/page.tsx          # Favoritos del usuario (localStorage)
 ├── components/
 │   ├── layout/                     # Header, MainNav (cliente, usePathname), NavLink, MobileMenu
 │   ├── home/                       # HomeHero (destacados) + secciones por categoría de la portada
 │   ├── category/                   # CategoryContent (async, lee params) + CategorySkeleton
-│   ├── posts/                      # PostCard, HeroGrid(+Skeleton), PostDetail(+Skeleton), PostContent (HTML de WP)
-│   ├── favorites/                  # FavoritesHydration (cliente: carga localStorage)
+│   ├── tags/                       # TagContent (async, lee params) + TagSkeleton + TagList (chips de tags)
+│   ├── posts/                      # PostCard, PostRowCard, HeroGrid(+Skeleton), PostDetail(+Skeleton), PostContent (HTML de WP)
+│   ├── favorites/                  # FavoritesHydration (carga localStorage), AddToFavorites, FavoritesContent (cliente)
 │   └── ui/                         # Genéricos sin datos ni dominio: Section, SectionHeader, Title, SubTitle
 │   # Regla: ui/ = genérico; lo que conoce Post/Category o pide datos va a su dominio.
 │   # Si lo usan varios dominios, va al dominio del dato que pinta (ej. HeroGrid → posts/).
@@ -42,8 +47,10 @@ src/
 └── store/post-store.ts             # favorites (zustand + persist en localStorage)
 ```
 
-Rutas: `/` · `/[category]` (ej. `/ia`) · `/[category]/[postSlug]` (ej. `/ia/mi-nota`).
+Rutas: `/` · `/[category]` (ej. `/ia`) · `/[category]/[postSlug]` (ej. `/ia/mi-nota`) · `/temas` · `/temas/[tagSlug]` · `/favoritos`.
 El post solo se muestra si pertenece a la categoría de la URL (si no, `notFound()`).
+URL en español, código en inglés (`app/temas/` → `components/tags/`, `getTags`).
+No crear en WP categorías con slug `temas` o `favoritos`: las rutas fijas le ganan a `/[category]`.
 
 ## Estrategia de caché y streaming (Cache Components)
 
@@ -59,6 +66,9 @@ Regla general: **los datos se cachean con `'use cache'` y las páginas son está
 | `getPostBySlug` | `minutes` | `posts`, `post-{slug}` |
 | `getCategories` | `days` | `categories` |
 | `getCategoryBySlug` | `days` | `categories`, `category-{slug}` |
+| `getTags` (ordenados por uso, sin vacíos) | `days` | `tags` |
+| `getTagBySlug` | `days` | `tags`, `tag-{slug}` |
+| `getPostsByTag` | `minutes` | `posts` |
 
 - `minutes` = revalida cada 1 min y expira en 1 h. Entra en el shell estático. **No usar `seconds`**: expira en menos de 5 min y queda fuera del prerender.
 - Etiquetas pensadas para revalidar bajo demanda desde un webhook de WP: `revalidateTag('posts')`, `revalidateTag('post-mi-slug')`.
@@ -73,6 +83,8 @@ Regla general: **los datos se cachean con `'use cache'` y las páginas son está
 | `HomeHero` (portada) | No | Solo datos con `'use cache'`: se incluyen en el HTML estático |
 | `CategoryContent` | **Sí** | Hace `await params`. Fallback: `CategorySkeleton` |
 | `PostDetail` | **Sí** | Hace `await params`. Fallback: `PostDetailSkeleton` |
+| `/temas` (página) | No | Solo `getTags` con `'use cache'`: estática |
+| `TagContent` | **Sí** | Hace `await params`. Fallback: `TagSkeleton` |
 | `FavoritesHydration` | No | No pinta nada; lee `localStorage` en `useEffect` |
 
 Resultado del build: `/`, `/[category]` y las notas listadas en `generateStaticParams` son **estáticas (○)**.
@@ -114,7 +126,7 @@ Página con parámetros dinámicos (shell estático + streaming del contenido):
 // src/app/[category]/[postSlug]/page.tsx
 export async function generateStaticParams() {
   const posts = await getLatestPosts(20)
-  return posts.map((p) => ({ category: p.category?.slug ?? "sin-categoria", postSlug: p.slug }))
+  return posts.map(p => ({ category: p.category?.slug ?? "sin-categoria", postSlug: p.slug }))
 }
 
 export default function PostPage({ params }: Props) {
