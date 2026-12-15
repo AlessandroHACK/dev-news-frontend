@@ -8,7 +8,6 @@ import { NAV_ITEMS } from "@/src/lib/navigation"
 export default function MobileMenu() {
     return (
         <Dialog.Root>
-            {/* Botón que abre el menú (solo en móvil) */}
             <Dialog.Trigger className="p-2 text-ink-300 hover:text-white md:hidden" aria-label="Abrir menú">
                 <FiMenu className="h-6 w-6" />
             </Dialog.Trigger>
@@ -33,7 +32,6 @@ export default function MobileMenu() {
                     <ul className="mb-6 flex flex-col gap-1">
                         {NAV_ITEMS.map(item => (
                             <li key={item.path}>
-                                {/* Cierra el menú al navegar */}
                                 <Dialog.Close asChild>
                                     <Link href={item.path} className="block rounded px-3 py-2 font-semibold text-ink-300 hover:bg-ink-800 hover:text-white">
                                         {item.title}

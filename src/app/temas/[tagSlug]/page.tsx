@@ -15,7 +15,6 @@ export async function generateStaticParams() {
   return tags.map(tag => ({ tagSlug: tag.slug }))
 }
 
-// Título y descripción para SEO.
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { tagSlug } = await params
   const tag = await getTagBySlug(tagSlug)

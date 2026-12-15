@@ -11,7 +11,7 @@ const SLOTS = [
 ]
 export default async function IndustrySection() {
     const {posts} = await getPostsByCategory(5);
-    if(posts.length === 0 ) return <p className="text-4xl text-gray-600">No hay notas en esta categoria</p>;
+    if(posts.length === 0 ) return <p className="text-lg text-ink-500">No hay notas en esta categoria</p>;
 
 
   return (

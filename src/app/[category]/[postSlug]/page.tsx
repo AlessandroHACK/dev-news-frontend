@@ -18,7 +18,6 @@ export async function generateStaticParams() {
   }));
 }
 
-// Título y descripción para SEO y redes sociales.
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { category, postSlug } = await params
   const post = await getPostBySlug(category, postSlug)

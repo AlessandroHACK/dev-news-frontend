@@ -1,7 +1,7 @@
 type Props = {
   id?: string;
-  className?: string; // clases de la section (bg, padding vertical)
-  innerClassName?: string; // clases del contenedor interno
+  className?: string;
+  innerClassName?: string;
   children: React.ReactNode;
 };
 

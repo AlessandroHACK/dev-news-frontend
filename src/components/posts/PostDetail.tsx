@@ -31,7 +31,6 @@ export default async function PostDetail({ params }: Props) {
   
   return (
     <article className="container-page flex flex-col gap-8 pb-16">
-      {/* Encabezado */}
       <header className="mx-auto flex w-full  flex-col gap-4 p-4 bg-ink-300/45 border-l-4 border-breaking-600 ">
         {post.category && (
 
@@ -85,7 +84,6 @@ export default async function PostDetail({ params }: Props) {
         </figure>
       )}
 
-      {/* Cuerpo de la nota */}
       <div className="mx-auto w-full ">
         <PostContent content={post.content.rendered} />
       </div>

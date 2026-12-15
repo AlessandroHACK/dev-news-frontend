@@ -13,7 +13,6 @@ export default function HeroGridSkeleton() {
           key={slot}
           className={`relative h-64 animate-pulse overflow-hidden rounded-lg bg-ink-800 md:h-auto ${slot}`}
         >
-          {/* Placeholders del título (y subtítulo en el principal) */}
           <div className="absolute inset-x-0 bottom-0 flex flex-col gap-2 p-4">
             <div className={`rounded bg-ink-700 ${index === 0 ? "h-8 w-3/4" : "h-5 w-2/3"}`} />
             {index === 0 && <div className="h-4 w-1/2 rounded bg-ink-700" />}

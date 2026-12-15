@@ -5,7 +5,6 @@ import { FiBriefcase, FiCloud, FiCode, FiCpu, FiFileText } from "react-icons/fi"
 import { toPlainText } from "@/src/lib/html"
 import type { Post } from "@/src/schemas"
 
-// Ícono de cada categoría (por slug de WordPress)
 const CATEGORY_ICONS: Record<string, IconType> = {
     desarrollo: FiCode,
     ia: FiCpu,
@@ -26,7 +25,6 @@ export default function PostRowCard({ post }: Props) {
     return (
         <article className="overflow-hidden rounded-lg border border-ink-200 border-l-4 border-l-breaking-600 bg-ink-50 transition-colors hover:border-ink-400 hover:border-l-breaking-600">
             <Link href={`/${categorySlug}/${post.slug}`} className="group flex h-28 md:h-32">
-                {/* Imagen a la izquierda */}
                 <div className="relative w-1/3 shrink-0 bg-ink-300">
                     {image && size && (
                         <Image
@@ -40,7 +38,6 @@ export default function PostRowCard({ post }: Props) {
                 </div>
 
                 <div className="flex min-w-0 flex-1 flex-col justify-center gap-2 px-4">
-                    {/* Categoría: ícono + nombre en rojo */}
                     <span className="flex items-center gap-1.5 text-xs font-black uppercase tracking-widest text-breaking-600">
                         <Icon aria-hidden="true" className="h-3.5 w-3.5" />
                         {post.category?.name ?? "Noticias"}

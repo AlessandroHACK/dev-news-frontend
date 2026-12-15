@@ -7,7 +7,6 @@ interface Props {
     className?: string
 }
 
-// Lista de tags como chips; se usa en /temas y en la barra lateral de cada tag.
 export default function TagList({ tags, className = "" }: Props) {
     return (
         <ul className={`flex flex-wrap gap-2 ${className}`}>

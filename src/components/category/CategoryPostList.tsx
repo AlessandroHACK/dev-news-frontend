@@ -13,7 +13,6 @@ interface Props {
 export default async function CategoryPostList({ params, searchParams }: Props) {
     const [{ category }, { page }] = await Promise.all([params, searchParams]);
 
-    // Valida la página: cualquier valor raro cuenta como 1.
     const validPage = Math.max(1, Math.floor(Number(page)) || 1);
 
     const data = await getCategoryBySlug(category);
@@ -24,7 +23,7 @@ export default async function CategoryPostList({ params, searchParams }: Props) 
     const listPages = Math.max(0, totalPages - 1);
 
     if (posts.length === 0) {
-        if (validPage > 1) notFound()   // ?page=99
+        if (validPage > 1) notFound()
         return null                // categoría con 6 notas o menos: solo hero
     }
     return (

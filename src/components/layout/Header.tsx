@@ -9,11 +9,10 @@ export default function Header() {
   return (
         <header className="sticky top-0 z-50 border-t-4 border-breaking-600 border-b backdrop-blur border-b-ink-800 bg-ink-950/90">
             <div className="mx-auto flex max-w-6xl items-center justify-between gap-3 px-4 py-4">
-                {/* Botón de menú (móvil) + logo en la misma fila */}
                 <div className="flex items-center gap-2">
                     <MobileMenu />
                     <Link href="/" className="group flex items-center text-2xl font-black tracking-tight" aria-label="Dev News, ir al inicio">
-                        <span className="text-ink-900 dark:text-ink-50">DEV</span>
+                        <span className="text-ink-50">DEV</span>
                         <span className="ml-1 bg-breaking-600 px-2 text-white transition-colors group-hover:bg-breaking-700">NEWS</span>
                     </Link>
                 </div>
@@ -24,9 +23,9 @@ export default function Header() {
                         <MainNav />
                     </Suspense>
                 </nav>
-                          <Link  href='/favoritos' className="hidden md:block">
-                            <IoHeartOutline className="h-8 w-8 text-breaking-500" />
-                          </Link>
+                <Link href="/favoritos" aria-label="Favoritos" className="hidden text-breaking-500 transition-colors hover:text-breaking-400 md:block">
+                    <IoHeartOutline aria-hidden="true" className="h-8 w-8" />
+                </Link>
             </div>
         </header>
   )

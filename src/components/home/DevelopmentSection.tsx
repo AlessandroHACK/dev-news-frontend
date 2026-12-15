@@ -1,6 +1,5 @@
 import { getPostsByCategory } from "@/src/lib/wp-api"
 import PostCard from "@/src/components/posts/PostCard";
-// Posición de cada post en la grilla desk
 const SLOTS = [
   "md:row-span-4",
   "md:row-span-3",
@@ -11,7 +10,7 @@ const SLOTS = [
 ]
 export default async function DevelopmentSection() {
   const { posts } = await getPostsByCategory(3);
-  if (posts.length === 0)  return <p className="text-4xl text-gray-600">No hay notas en esta categoria</p>;
+  if (posts.length === 0)  return <p className="text-lg text-ink-500">No hay notas en esta categoria</p>;
 
 
   return (

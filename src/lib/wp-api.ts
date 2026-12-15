@@ -4,8 +4,7 @@ import { cacheLife, cacheTag } from 'next/cache';
 
 
 const reqUrl = process.env.WP_API_URL
-//POSTS - FECH FUNCTIONS POSTS
-//get fetured posts
+// Posts destacados (fijados en WP).
 export async function getFeaturedPosts(perPage = 6) {
     'use cache'
     cacheLife('minutes');
@@ -21,7 +20,6 @@ export async function getFeaturedPosts(perPage = 6) {
     return posts;
 }
 
-// CATEGORIES
 // Busca una categoría por slug; null si no existe
 export async function getCategoryBySlug(slug: string) {
     'use cache'
@@ -61,7 +59,8 @@ export async function getPostsByCategory(id: number, page = 1) {
     cacheTag('posts');
 
     const res = await fetch(`${reqUrl}/posts?categories=${id}&page=${page}&per_page=6`);
-    if (res.status === 400) return { posts: [], totalPages: 0 };   // ← esta línea
+    // Página fuera de rango: WP responde 400.
+    if (res.status === 400) return { posts: [], totalPages: 0 };
 
     if (!res.ok) {
         throw new Error(`Error ${res.status} : ${res.statusText}`);

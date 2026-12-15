@@ -6,7 +6,6 @@ import { IoTrashOutline } from "react-icons/io5"
 import { useFavoritesPosts } from "@/src/store/post-store"
 import FavoritesSkeleton from "./FavoritesSkeleton"
 
-// Solo la lista: el Section y el Title los pinta la página
 export default function FavoritesContent() {
   const favorites = useFavoritesPosts(state => state.favorites)
   const hydrated = useFavoritesPosts(state => state.hydrated)
@@ -18,7 +17,7 @@ export default function FavoritesContent() {
   if (favorites.length === 0) {
     return (
       <div className="  md:max-w-3xl">
-        <p className="text-4xl text-gray-600">No hay notas guardadas</p>
+        <p className="text-lg text-ink-500">No hay notas guardadas</p>
       </div>
     )
   }
@@ -35,9 +34,7 @@ export default function FavoritesContent() {
             key={post.id}
             className="group flex items-center gap-4 rounded-lg border border-ink-200 bg-ink-50 p-3 transition-colors "
           >
-            {/* Toda la fila (menos el botón) lleva a la nota */}
             <Link href={`/${post.categorySlug}/${post.slug}`} className="flex min-w-0 flex-1 items-center gap-4">
-              {/* Miniatura: caja fija con relative para el fill */}
               <div className="relative h-20 w-28 shrink-0 overflow-hidden rounded-md bg-ink-300">
                 {post.image && (
                   <Image src={post.image} alt="" fill sizes="112px" className="object-cover" />

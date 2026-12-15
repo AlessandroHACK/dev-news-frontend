@@ -3,9 +3,9 @@ import { IoChevronBackOutline, IoChevronForwardOutline } from "react-icons/io5"
 import { generatePaginationNumbers } from "@/src/lib"
 
 interface Props {
-  currentPage: number   // ya validada en el servidor
+  currentPage: number
   totalPages: number
-  basePath: string      // ej. "/ia"
+  basePath: string
 }
 
 const base = "flex h-10 min-w-10 items-center justify-center rounded px-3 text-sm font-semibold transition-colors"

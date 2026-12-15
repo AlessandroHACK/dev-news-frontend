@@ -1,5 +1,5 @@
 interface Props {
-  content: string // HTML del post (post.content.rendered)
+  content: string
 }
 
 

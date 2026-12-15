@@ -17,9 +17,9 @@ export default async function CategoryContent({ params }: Props) {
     const { posts, totalPages } = await getPostsByCategory(data.id);
     
   return (
-    <Section>
-   <Title className="">{data.name}</Title> 
-   {posts.length > 0 ? <HeroGrid posts={posts}/> : <p className='text-4xl text-gray-600'>No hay notas en esta categoria</p>}
+    <Section innerClassName="flex flex-col gap-4">
+   <Title>{data.name}</Title> 
+   {posts.length > 0 ? <HeroGrid posts={posts}/> : <p className='text-lg text-ink-500'>No hay notas en esta categoria</p>}
     </Section>
   )
 }

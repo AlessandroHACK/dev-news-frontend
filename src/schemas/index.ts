@@ -5,13 +5,11 @@ const RenderedSchema = z.object({
     rendered: z.string(),
 });
 
-// Campos personalizados de ACF.
 const AcfPostSchema = z.object({
     subtitle: z.string().nullish(),
     external_author: z.string().nullish(),
 })
 
-// Un tamaño de imagen (thumbnail, medium, large, full).
 const ImageSizeSchema = z.object({
     url: z.string(),
     width: z.number(),
@@ -29,14 +27,12 @@ const FeaturedImageSchema = z.object({
     }),
 })
 
-// Una categoría (de /wp-json/wp/v2/categories y del campo "category" del post).
 export const CategorySchema = z.object({
     id: z.number(),
     name: z.string(),
     slug: z.string()
 })
 
-// Un post de /wp-json/wp/v2/posts.
 export const PostSchema = z.object({
     id: z.number(),
     slug: z.string(),
@@ -50,13 +46,10 @@ export const PostSchema = z.object({
     category: CategorySchema.nullable(),
 });
 
-// Lista de posts (el endpoint devuelve un arreglo).
 export const PostsSchema = z.array(PostSchema)
 
-// Lista de categorías (el endpoint devuelve un arreglo).
 export const CategoriesSchema = z.array(CategorySchema)
 
-//temas - tags
 export const TagSchema = z.object({
     id: z.number(),
     count: z.number(),
@@ -67,7 +60,6 @@ export const TagSchema = z.object({
 
 export const TagsSchema = z.array(TagSchema);
 
-// Tipos de TypeScript generados desde los esquemas.
 export type Post = z.infer<typeof PostSchema>;
 export type Posts = z.infer<typeof PostsSchema>;
 export type FeaturedImage = z.infer<typeof FeaturedImageSchema>;
