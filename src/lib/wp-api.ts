@@ -61,6 +61,8 @@ export async function getPostsByCategory(id: number, page = 1) {
     cacheTag('posts');
 
     const res = await fetch(`${reqUrl}/posts?categories=${id}&page=${page}&per_page=6`);
+    if (res.status === 400) return { posts: [], totalPages: 0 };   // ← esta línea
+
     if (!res.ok) {
         throw new Error(`Error ${res.status} : ${res.statusText}`);
     };
