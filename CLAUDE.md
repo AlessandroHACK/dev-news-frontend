@@ -21,35 +21,35 @@ src/
 │   ├── globals.css                 # Paleta (@theme), container-page, prose-devnews, alineación de imágenes WP
 │   ├── [category]/
 │   │   ├── layout.tsx
-│   │   ├── page.tsx                # Listado por categoría: generateStaticParams + <Suspense>
+│   │   ├── page.tsx                # Categoría: generateStaticParams + hero y lista (?page) en <Suspense>
 │   │   └── [postSlug]/
 │   │       └── page.tsx            # Nota: generateStaticParams + generateMetadata + <Suspense>
 │   ├── temas/
 │   │   ├── page.tsx                # Temas populares (estática, sin Suspense)
-│   │   └── [tagSlug]/page.tsx      # Notas de un tag: generateMetadata + <Suspense>
+│   │   └── [tagSlug]/page.tsx      # Notas de un tag: generateStaticParams + generateMetadata + <Suspense>
 │   └── favoritos/page.tsx          # Favoritos del usuario (localStorage)
 ├── components/
 │   ├── layout/                     # Header, MainNav (cliente, usePathname), NavLink, MobileMenu
 │   ├── home/                       # HomeHero (destacados) + secciones por categoría de la portada
-│   ├── category/                   # CategoryContent (async, lee params) + CategorySkeleton
+│   ├── category/                   # CategoryContent (hero) + CategoryPostList (lista paginada) + skeletons
 │   ├── tags/                       # TagContent (async, lee params) + TagSkeleton + TagList (chips de tags)
 │   ├── posts/                      # PostCard, PostRowCard, HeroGrid(+Skeleton), PostDetail(+Skeleton), PostContent (HTML de WP)
 │   ├── favorites/                  # FavoritesHydration (carga localStorage), AddToFavorites, FavoritesContent (cliente)
-│   └── ui/                         # Genéricos sin datos ni dominio: Section, SectionHeader, Title, SubTitle
+│   └── ui/                         # Genéricos sin datos ni dominio: Section, SectionHeader, Title, SubTitle, Pagination
 │   # Regla: ui/ = genérico; lo que conoce Post/Category o pide datos va a su dominio.
 │   # Si lo usan varios dominios, va al dominio del dato que pinta (ej. HeroGrid → posts/).
 ├── lib/
 │   ├── wp-api.ts                   # Única capa de acceso a WordPress ('server-only', 'use cache')
 │   ├── navigation.ts               # NAV_ITEMS (categorías del menú)
 │   ├── html.ts                     # toPlainText (quita HTML y decodifica entidades)
-│   └── index.ts                    # dateFormat
+│   └── index.ts                    # dateFormat, generatePaginationNumbers
 ├── schemas/index.ts                # Esquemas zod de la API de WP + tipos (Post, Category...)
 └── store/post-store.ts             # favorites (zustand + persist en localStorage)
 ```
 
 Rutas: `/` · `/[category]` (ej. `/ia`) · `/[category]/[postSlug]` (ej. `/ia/mi-nota`) · `/temas` · `/temas/[tagSlug]` · `/favoritos`.
 El post solo se muestra si pertenece a la categoría de la URL (si no, `notFound()`).
-URL en español, código en inglés (`app/temas/` → `components/tags/`, `getTags`).
+Rutas en español, código en inglés (`app/temas/` → `components/tags/`, `getTags`). Parámetros de consulta en inglés (`?page`).
 No crear en WP categorías con slug `temas` o `favoritos`: las rutas fijas le ganan a `/[category]`.
 
 ## Estrategia de caché y streaming (Cache Components)
@@ -82,13 +82,27 @@ Regla general: **los datos se cachean con `'use cache'` y las páginas son está
 | `MobileMenu` | No | Cliente, pero no lee la URL |
 | `HomeHero` (portada) | No | Solo datos con `'use cache'`: se incluyen en el HTML estático |
 | `CategoryContent` | **Sí** | Hace `await params`. Fallback: `CategorySkeleton` |
+| `CategoryPostList` | **Sí** | Lee `params` y `searchParams` (`?page`). Fallback: `CategoryPostListSkeleton` |
 | `PostDetail` | **Sí** | Hace `await params`. Fallback: `PostDetailSkeleton` |
 | `/temas` (página) | No | Solo `getTags` con `'use cache'`: estática |
 | `TagContent` | **Sí** | Hace `await params`. Fallback: `TagSkeleton` |
 | `FavoritesHydration` | No | No pinta nada; lee `localStorage` en `useEffect` |
 
-Resultado del build: `/`, `/[category]` y las notas listadas en `generateStaticParams` son **estáticas (○)**.
-Las notas no listadas sirven el *App Shell* (header + skeleton) al instante y se guardan en caché tras la primera visita.
+### Renderizado por ruta (`generateStaticParams`)
+
+| Ruta | Estrategia | Qué se genera en el build |
+|---|---|---|
+| `/` | Estática (○) + revalida por `cacheLife` | Toda la página |
+| `/[category]` | Todas en el build (◐) | `getCategories()` (sin vacías). Título y hero estáticos; la lista con `?page` se genera por petición (datos cacheados) |
+| `/[category]/[postSlug]` | ISR con App Shell | `getLatestPosts(20)` (○). Las demás: App Shell (genérico o por categoría) en la 1.ª visita y caché después |
+| `/temas` | Estática (○) | Toda la página |
+| `/temas/[tagSlug]` | ISR con App Shell | `getTags(20)`, los más usados (○). Los demás en su 1.ª visita |
+| `/favoritos` | Shell estático + cliente | Contenido desde `localStorage` |
+
+- Las claves de `generateStaticParams` se llaman igual que las carpetas (`category`, `postSlug`, `tagSlug`) y debe devolver al menos un elemento.
+- La revalidación de la página la marca el `cacheLife` **más corto** que use (ej. `/temas/[tagSlug]` usa `days` y `minutes` → `1m`).
+- `◐` en `/[category]` es esperado: solo la lista depende de la petición.
+- Probar con `npm run build && npm run start`; en `npm run dev` todo se renderiza por petición.
 
 ### Reglas
 

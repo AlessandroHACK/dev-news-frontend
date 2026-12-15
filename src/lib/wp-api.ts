@@ -46,7 +46,7 @@ export async function getCategories() {
     cacheLife('days');
     cacheTag('categories');
 
-    const res = await fetch(`${reqUrl}/categories?per_page=100`);
+    const res = await fetch(`${reqUrl}/categories?per_page=100&hide_empty=true`);
     if (!res.ok) {
         throw new Error(`Error ${res.status} : ${res.statusText}`);
     }

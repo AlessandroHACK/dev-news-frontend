@@ -2,14 +2,21 @@ import type { Metadata } from "next"
 import { Suspense } from "react"
 import PostDetail from "@/src/components/posts/PostDetail"
 import PostDetailSkeleton from "@/src/components/posts/PostDetailSkeleton"
-import { getPostBySlug } from "@/src/lib/wp-api"
+import { getLatestPosts, getPostBySlug } from "@/src/lib/wp-api"
 import { toPlainText } from "@/src/lib/html"
 
 interface Props {
   params: Promise<{ category: string, postSlug: string }>
 }
 
-
+// Genera en el build las notas más recientes; el resto se genera en su primera visita.
+export async function generateStaticParams() {
+  const posts = await getLatestPosts(20);
+  return posts.filter(post => post.category).map(post => ({
+    category: post.category!.slug,
+    postSlug: post.slug
+  }));
+}
 
 // Título y descripción para SEO y redes sociales.
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
