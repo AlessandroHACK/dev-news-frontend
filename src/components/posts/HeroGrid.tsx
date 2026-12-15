@@ -48,7 +48,8 @@ function HeroCard({ post, isMain, className }: HeroCardProps) {
     <article
       className={`relative h-64 overflow-hidden rounded-lg bg-ink-800 md:h-auto  ${className}`}
     >
-     <Link href={`/${post.category?.slug ?? "sin-categoria"}/${post.slug}`}>
+     {/* prefetch completo: las notas del hero son las más clicadas; la nota llega lista antes del clic. */}
+     <Link href={`/${post.category?.slug ?? "sin-categoria"}/${post.slug}`} prefetch={true}>
       {image && size && (
         <Image
           src={size.url}
