@@ -18,15 +18,17 @@ src/
 ├── app/
 │   ├── layout.tsx                  # Layout raíz: Header + FavoritesHydration + <main>
 │   ├── page.tsx                    # Portada (100% estática)
+│   ├── not-found.tsx               # 404 general (URLs inexistentes y categorías)
 │   ├── globals.css                 # Paleta (@theme), container-page, prose-devnews, alineación de imágenes WP
 │   ├── [category]/
 │   │   ├── layout.tsx
 │   │   ├── page.tsx                # Categoría: generateStaticParams + hero y lista (?page) en <Suspense>
 │   │   └── [postSlug]/
-│   │       └── page.tsx            # Nota: generateStaticParams + generateMetadata + <Suspense>
+│   │       ├── page.tsx            # Nota: generateStaticParams + generateMetadata + <Suspense>
+│   │       └── not-found.tsx       # 404 de notas
 │   ├── temas/
 │   │   ├── page.tsx                # Temas populares (estática, sin Suspense)
-│   │   └── [tagSlug]/page.tsx      # Notas de un tag: generateStaticParams + generateMetadata + <Suspense>
+│   │   └── [tagSlug]/              # page.tsx (generateStaticParams + generateMetadata + <Suspense>) + not-found.tsx (temas populares)
 │   ├── favoritos/page.tsx          # Favoritos del usuario (localStorage)
 │   └── sitemap.ts                  # /sitemap.xml: 'use cache' + cacheLife('hours'); usa SITE_URL
 ├── components/
@@ -36,7 +38,7 @@ src/
 │   ├── tags/                       # TagContent (async, lee params) + TagSkeleton + TagList (chips de tags)
 │   ├── posts/                      # PostCard, PostRowCard, HeroGrid(+Skeleton), PostDetail(+Skeleton), PostContent (HTML de WP)
 │   ├── favorites/                  # FavoritesHydration (carga localStorage), AddToFavorites, FavoritesContent (cliente)
-│   └── ui/                         # Genéricos sin datos ni dominio: Section, SectionHeader, Title, SubTitle, Pagination
+│   └── ui/                         # Genéricos sin datos ni dominio: Section, SectionHeader, Title, SubTitle, Pagination, NotFoundMessage
 │   # Regla: ui/ = genérico; lo que conoce Post/Category o pide datos va a su dominio.
 │   # Si lo usan varios dominios, va al dominio del dato que pinta (ej. HeroGrid → posts/).
 ├── lib/
