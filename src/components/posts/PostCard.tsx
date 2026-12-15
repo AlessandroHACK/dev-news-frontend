@@ -21,7 +21,7 @@ export default function PostCard({ post, className = "" }: Props) {
                         alt={image.alt}
                         fill
                         sizes="(min-width: 768px) 25vw, 100vw"
-                        className="object-cover transition-transform duration-500 group-hover:scale-105"
+                        className="object-cover"
                     />
                 )}
 

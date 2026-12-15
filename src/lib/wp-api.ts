@@ -1,5 +1,5 @@
 import 'server-only'
-import { CategoriesSchema, PostSchema, PostsSchema, TagsSchema } from '../schemas';
+import { CategoriesSchema, PostSchema, PostsSchema, SitemapPostsSchema, TagsSchema } from '../schemas';
 import { cacheLife, cacheTag } from 'next/cache';
 
 
@@ -152,4 +152,27 @@ export async function getPostsByTag(id: number, page = 1) {
         posts,
         totalPages: Number(res.headers.get('X-WP-TotalPages')),
     };
+}
+
+// Todas las notas (solo slug, categoría y fecha de edición) para el sitemap. WP da máximo 100 por página.
+export async function getSitemapPosts() {
+    'use cache'
+    cacheLife('hours');
+    cacheTag('posts');
+
+    const posts = [];
+    let page = 1;
+    let totalPages = 1;
+
+    do {
+        const res = await fetch(`${reqUrl}/posts?per_page=100&page=${page}&_fields=slug,modified_gmt,category`);
+        if (!res.ok) {
+            throw new Error(`Error ${res.status} : ${res.statusText}`);
+        }
+        posts.push(...SitemapPostsSchema.parse(await res.json()));
+        totalPages = Number(res.headers.get('X-WP-TotalPages')) || 1;
+        page++;
+    } while (page <= totalPages);
+
+    return posts;
 }

@@ -60,6 +60,13 @@ export const TagSchema = z.object({
 
 export const TagsSchema = z.array(TagSchema);
 
+// Post reducido para el sitemap (se pide con _fields=slug,modified_gmt,category).
+export const SitemapPostsSchema = z.array(z.object({
+    slug: z.string(),
+    modified_gmt: z.string(),
+    category: CategorySchema.pick({ slug: true }).nullable(),
+}));
+
 export type Post = z.infer<typeof PostSchema>;
 export type Posts = z.infer<typeof PostsSchema>;
 export type FeaturedImage = z.infer<typeof FeaturedImageSchema>;

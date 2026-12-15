@@ -27,7 +27,8 @@ src/
 │   ├── temas/
 │   │   ├── page.tsx                # Temas populares (estática, sin Suspense)
 │   │   └── [tagSlug]/page.tsx      # Notas de un tag: generateStaticParams + generateMetadata + <Suspense>
-│   └── favoritos/page.tsx          # Favoritos del usuario (localStorage)
+│   ├── favoritos/page.tsx          # Favoritos del usuario (localStorage)
+│   └── sitemap.ts                  # /sitemap.xml: 'use cache' + cacheLife('hours'); usa SITE_URL
 ├── components/
 │   ├── layout/                     # Header, MainNav (cliente, usePathname), NavLink, MobileMenu
 │   ├── home/                       # HomeHero (destacados) + secciones por categoría de la portada
@@ -69,6 +70,7 @@ Regla general: **los datos se cachean con `'use cache'` y las páginas son está
 | `getTags` (ordenados por uso, sin vacíos) | `days` | `tags` |
 | `getTagBySlug` | `days` | `tags`, `tag-{slug}` |
 | `getPostsByTag` | `minutes` | `posts` |
+| `getSitemapPosts` (todas, solo slug/categoría/fecha) | `hours` | `posts` |
 
 - `minutes` = revalida cada 1 min y expira en 1 h. Entra en el shell estático. **No usar `seconds`**: expira en menos de 5 min y queda fuera del prerender.
 - Etiquetas pensadas para revalidar bajo demanda desde un webhook de WP: `revalidateTag('posts')`, `revalidateTag('post-mi-slug')`.
